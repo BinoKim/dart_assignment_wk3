@@ -1,15 +1,22 @@
-import 'package:dart_assignment_wk3/classDefinition.dart' as dart_assignment_wk3;
+import 'package:dart_assignment_wk3/class_definition.dart' as c;
 import 'dart:io';
+
+import 'package:dart_assignment_wk3/read_file.dart';
 
 void main() {
   
-  dart_assignment_wk3.Score gilDong = dart_assignment_wk3.Score(90);
+  c.Score gilDong = c.Score(90);
   gilDong.showInfo();
 
   print("-" * 20);
 
-  dart_assignment_wk3.StudentScore chulSoo = dart_assignment_wk3.StudentScore("철수", 87);  
+  c.StudentScore chulSoo = c.StudentScore("철수", 87);  
   chulSoo.showInfo();
+
+  //print(myFile);
+  readFile("students.txt");
+  
+
 }
 
 /*void main(List<String> arguments) {
