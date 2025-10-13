@@ -29,6 +29,7 @@ void main() {
 
   final file = File('results.txt');
 
+  //while 반복문으로 유저에게 계속 질문
   while (true) {
     stdout.write("어떤 학생의 통계를 확인하시겠습니까? ");
     String? input = stdin.readLineSync();
@@ -46,6 +47,7 @@ void main() {
     bool found = false;
     String content = '';
 
+    //유저가 입력한 내용을 리스트의 맵의 키값에서 확인한 뒤 매치되면 출력하고 저장함
     for (var nameMap in studentList) {
       if (nameMap.containsKey(input)) {
         content += '이름: $input, 점수: ${nameMap[input]}\n';

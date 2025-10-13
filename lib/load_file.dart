@@ -4,8 +4,6 @@ import 'dart:convert';
 import 'package:dart_assignment_wk3/class_definition.dart';
 
 // 텍스트 파일을 불러와서 줄 별로 나누고 다시 콤마를 기준으로 인덱스를 나눠 리스트쌍으로 저장하는 함수
-
-
 List<Map<String, String>> loadFile(String fileName) {
   
   List<Map<String, String>> splitInfo = [];
@@ -25,16 +23,8 @@ List<Map<String, String>> loadFile(String fileName) {
 
       splitInfo.add({studentName : studentScore});
     }
-    
-/*
-    // 리스트 안의 쌍 확인
-    print(splitInfo);
-    print(splitInfo.[0][0]);
-    print(splitInfo[1][0]);
-*/
-
   } catch (e) {
-    print("파일을 읽을 수 없습니다: ${fileName}");
+    print("파일을 읽을 수 없습니다: $fileName");
   }
   return splitInfo;
 }
