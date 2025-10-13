@@ -21,14 +21,15 @@ void main() {
   print("-" * 50);
 
   // 텍스트파일을 불러와 라인별로 나누고 또 다시 콤마로 나눈 정보 값을 얻는 함수를 호출
-  readFile("students.txt");
+  loadFile("students.txt");
   
-  /*
+  print("-" * 50);
+  
   stdout.write("어떤 학생의 통계를 확인하시겠습니까? ");
   String? option = stdin.readLineSync();
   print(option);
-  for (int i = 0; i < r.)
-*/
+  //for (int i = 0; i < r.)
+
 }
 
 /*void main(List<String> arguments) {
