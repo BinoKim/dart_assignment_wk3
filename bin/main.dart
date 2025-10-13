@@ -1,8 +1,8 @@
 import 'package:dart_assignment_wk3/class_definition.dart' as c;
-import 'package:dart_assignment_wk3/read_file.dart' as r;
+
 import 'dart:io';
 
-import 'package:dart_assignment_wk3/read_file.dart';
+import 'package:dart_assignment_wk3/load_file.dart';
 
 void main() {
   
@@ -20,23 +20,51 @@ void main() {
 
   print("-" * 50);
 
+  List<Map<String, String>> studentList = [];
+
   // 텍스트파일을 불러와 라인별로 나누고 또 다시 콤마로 나눈 정보 값을 얻는 함수를 호출
-  loadFile("students.txt");
-  
-  print("-" * 50);
-  
-  stdout.write("어떤 학생의 통계를 확인하시겠습니까? ");
-  String? option = stdin.readLineSync();
-  print(option);
-  //for (int i = 0; i < r.)
+  studentList = loadFile("students.txt");
+
+  //print(studentList);
+
+  final file = File('results.txt');
+
+  while (true) {
+    stdout.write("어떤 학생의 통계를 확인하시겠습니까? ");
+    String? input = stdin.readLineSync();
+
+    if (input == "exit") {
+      break;
+    }
+    print(input); 
+
+    if (input == null) {
+      print("이름을 다시 입력해주세요.");
+      continue;
+    }
+
+    bool found = false;
+    String content = '';
+
+    for (var nameMap in studentList) {
+      if (nameMap.containsKey(input)) {
+        content += '이름: $input, 점수: ${nameMap[input]}\n';
+        print(content);
+        try {
+        file.writeAsStringSync(content);
+        print("저장이 완료되었습니다.");
+        } catch (e) {
+          print("저장에 실패했습니다: $e");
+        }
+        found = true;
+        break;
+      }
+    }
+
+    if (found) break;
+    print("잘못된 학생 이름을 입력하셨습니다. 다시 입력해주세요.");
+
+  }
+
 
 }
-
-/*void main(List<String> arguments) {
-
-  stdout.write("해당 번호를 입력해주세요.\n\n1. 입력\n\n2. 출력\n\n3. 수정\n\n번호 입력: ");
-  String? option = stdin.readLineSync();
-  print(option);
-
-}
-*/

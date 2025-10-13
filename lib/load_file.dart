@@ -4,9 +4,9 @@ import 'dart:convert';
 import 'package:dart_assignment_wk3/class_definition.dart';
 
 // 텍스트 파일을 불러와서 줄 별로 나누고 다시 콤마를 기준으로 인덱스를 나눠 리스트쌍으로 저장하는 함수
-final finalList = <List<Map<String, dynamic>>>[];
 
-void loadFile(String fileName) {
+
+List<Map<String, String>> loadFile(String fileName) {
   
   List<Map<String, String>> splitInfo = [];
   try {
@@ -23,8 +23,9 @@ void loadFile(String fileName) {
       String studentName = parts[0];
       String studentScore = parts[1];
 
-      splitInfo.add({'studentName': studentName, 'studentScore': studentScore});
+      splitInfo.add({studentName : studentScore});
     }
+    
 /*
     // 리스트 안의 쌍 확인
     print(splitInfo);
@@ -35,5 +36,5 @@ void loadFile(String fileName) {
   } catch (e) {
     print("파일을 읽을 수 없습니다: ${fileName}");
   }
-  
+  return splitInfo;
 }
